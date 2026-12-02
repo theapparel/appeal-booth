@@ -205,10 +205,49 @@ details.paste .f{margin-top:.7rem}
 .kpi .v{font-weight:600; font-size:1.45rem; line-height:1.2; font-family:var(--mono); margin-top:.15rem}
 .kpi .v small{font-size:.8rem; font-weight:500; color:var(--soft); font-family:var(--f)}
 .bars{display:grid; gap:.4rem; margin-bottom:1.4rem}
-.bar{display:grid; grid-template-columns:3.4rem 1fr 2.6rem; align-items:center; gap:.6rem; font-size:.82rem}
+.bar{display:grid; grid-template-columns:3.2rem 1fr 4.6rem; align-items:center; gap:.6rem; font-size:.82rem}
+.bar .v b{color:var(--ink); font-weight:600}
+.bar .v small{display:block; font-size:.68rem; color:var(--soft); line-height:1.2}
 .bar .d{color:var(--soft)}
 .bar .t{height:1.5rem; background:var(--line-soft); border-radius:5px; overflow:hidden}
-.bar .fl{height:100%; background:var(--sea); border-radius:5px}
+.bar .fl{display:block; height:100%; background:var(--sea); border-radius:5px; min-width:0}
+.bar .t{display:block}
+.wpick{display:grid; grid-template-columns:2.6rem 1fr 2.6rem; align-items:center; gap:.5rem; margin-bottom:.9rem}
+.wnav{height:2.6rem; border:1px solid var(--line); border-radius:10px; font-size:1.3rem; font-weight:500}
+.wnav:disabled{opacity:.3}
+.wlbl{text-align:center; display:grid}
+.wlbl select{width:100%; font-size:.92rem; border:1px solid var(--coral); border-radius:10px; background:transparent; padding:.45rem .5rem;
+  font:inherit; font-weight:600; color:var(--ink); text-align:center; text-align-last:center}
+.wlbl span{font-size:.76rem; color:var(--soft)}
+.mcard{border:1px solid var(--line); border-radius:16px; padding:1rem; margin-bottom:1rem}
+.mcard .mh{display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; margin-bottom:.7rem}
+.mcard .mh h3{font-size:1.05rem; font-weight:600}
+.mcard .mh .per{font-size:.76rem; color:var(--soft); width:100%}
+.st{font-size:.72rem; font-weight:600; border-radius:999px; padding:.08rem .55rem; border:1px solid currentColor; white-space:nowrap}
+.st.open{color:var(--soft)} .st.due{color:#fff; background:var(--coral); border-color:var(--coral)}
+.st.submitted{color:var(--sea); background:var(--sea-soft)} .st.confirmed{color:#fff; background:var(--sea); border-color:var(--sea)}
+.st.rejected{color:var(--coral); background:var(--coral-soft)} .st.nothing{color:var(--faint)}
+.sumbox{border-radius:12px; background:var(--line-soft); padding:.85rem .9rem; display:grid; gap:.35rem}
+.sumbox .row{display:flex; justify-content:space-between; gap:.6rem; font-size:.9rem}
+.sumbox .row .n{font-family:var(--mono)}
+.sumbox .pay{border-top:1px solid var(--line); margin-top:.3rem; padding-top:.55rem; display:flex; justify-content:space-between; align-items:baseline; gap:.6rem}
+.sumbox .pay b{font-size:.92rem}
+.sumbox .pay .n{font-family:var(--mono); font-size:1.3rem; font-weight:600; color:var(--coral); white-space:nowrap}
+.wk{margin-top:.7rem; font-size:.82rem}
+.wk .r{display:flex; justify-content:space-between; gap:.5rem; padding:.28rem 0; border-top:1px dashed var(--line)}
+.wk .r span:last-child{font-family:var(--mono)}
+.mact{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem}
+.mact .mini{margin:0}
+.mact .mini.pri{background:var(--coral); border-color:var(--coral); color:#fff}
+.mact .mini.sea{background:var(--sea); border-color:var(--sea); color:#fff}
+.payinfo{margin-top:.75rem; font-size:.84rem; border-left:3px solid var(--sea); background:var(--sea-soft); border-radius:0 10px 10px 0; padding:.6rem .75rem}
+.payinfo.bad{border-color:var(--coral); background:var(--coral-soft)}
+.payform{margin-top:.8rem; border-top:1px solid var(--line); padding-top:.8rem; display:grid; gap:.6rem}
+.payform .f input,.payform .f textarea{border:1px solid var(--line); border-radius:10px; padding:.55rem .7rem; background:transparent; width:100%; font:inherit; font-weight:300}
+.drop{border:1.5px dashed var(--coral); border-radius:12px; padding:1rem; text-align:center; color:var(--coral); font-weight:500; cursor:pointer; display:block}
+.drop input{display:none}
+.slip{max-width:100%; max-height:60vh; border-radius:10px; border:1px solid var(--line); display:block; margin:0 auto}
+.r2{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
 .bar .fl.today{background:var(--coral)}
 .bar .v{text-align:right; font-family:var(--mono); color:var(--soft)}
 
@@ -251,6 +290,25 @@ nav button[aria-current="true"]{color:var(--coral); background:var(--coral-soft)
   font-size:.88rem; pointer-events:auto; box-shadow:0 6px 24px rgba(0,0,0,.18); max-width:34rem; width:100%}
 .toast .box.err{background:var(--coral)}
 .toast button{color:#fff; font-weight:600; font-size:.86rem; text-decoration:underline; margin-left:auto; white-space:nowrap}
+.incard{border:1px solid var(--sea); background:var(--sea-soft); border-radius:13px; padding:.8rem .9rem; margin-bottom:.7rem; display:grid; gap:.35rem}
+.incard .top{display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap}
+.incard .top b{font-family:var(--mono); font-size:.88rem}
+.incard .tag{font-size:.7rem; font-weight:600; color:#fff; background:var(--sea); border-radius:6px; padding:.05rem .45rem}
+.incard .meta{font-size:.8rem; color:var(--soft)}
+.incard .acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.2rem}
+.incard .acts .mini{margin:0}
+.incard .acts .mini.pri{background:var(--sea); border-color:var(--sea); color:#fff}
+.incard .acts .mini.arm{background:var(--coral); border-color:var(--coral); color:#fff}
+.incard.done{border-color:var(--line); background:transparent}
+.incard.done .tag{background:var(--soft)}
+.incard .diff{font-size:.8rem; color:var(--coral)}
+details.recent{margin:.2rem 0 1rem}
+details.recent summary{cursor:pointer; font-size:.86rem; font-weight:500; color:var(--soft)}
+.ln.short .q,.ln.short .exp{color:var(--coral)}
+.ln .exp{font-size:.78rem; color:var(--soft); min-width:3.2rem; text-align:right; font-family:var(--mono)}
+nav button{position:relative}
+nav .nb{position:absolute; top:.15rem; right:calc(50% - 1.4rem); background:var(--sea); color:#fff; font-size:.62rem; font-weight:600;
+  min-width:1.05rem; height:1.05rem; border-radius:999px; display:grid; place-items:center; padding:0 .2rem; font-family:var(--mono)}
 .busy{position:fixed; inset:0; background:rgba(250,248,245,.55); z-index:50; display:grid; place-items:center; font-weight:500; color:var(--soft)}
 </style>
 </head>
@@ -323,15 +381,19 @@ nav button[aria-current="true"]{color:var(--coral); background:var(--coral-soft)
   <section class="view" id="v-recv" hidden>
     <div id="rc1">
       <div class="vh"><h2>รับเข้า / คืนคลัง</h2></div>
+      <div id="inList"></div>
       <div class="seg" id="recvSeg">
         <button type="button" data-r="add" aria-pressed="true">รับของเพิ่ม</button>
         <button type="button" data-r="return" aria-pressed="false">คืนคลัง</button>
         <button type="button" data-r="out" aria-pressed="false">ตัดออก</button>
         <button type="button" data-r="recount" aria-pressed="false" class="own" id="segRecount" hidden>นับใหม่</button>
+        <button type="button" data-r="send" aria-pressed="false" class="own" id="segSend" hidden>ส่งของไปร้าน</button>
       </div>
       <p class="hint" id="recvHint"></p>
       <div class="fields">
         <div class="f"><label for="rDate" id="rDateL">วันที่ของมาถึงจริง</label><input type="date" id="rDate"></div>
+        <div class="f" id="rSenderF" hidden><label for="rSender">ผู้ส่ง</label>
+          <input type="text" id="rSender" placeholder="เช่น ชื่อคนส่งจากคลัง" maxlength="60"></div>
         <div class="f"><label for="rNote">เลขที่ใบส่งของ / หมายเหตุ</label>
           <input type="text" id="rNote" placeholder="เช่น DN-20261117" maxlength="300"></div>
       </div>
@@ -366,17 +428,49 @@ nav button[aria-current="true"]{color:var(--coral); background:var(--coral-soft)
       <button class="ghost" type="button" id="addMoreR">+ เพิ่มรายการอีก</button>
       <button class="ghost" type="button" id="dropBatch">ยกเลิกรายการนี้</button>
     </div>
+    <div id="rc4" hidden>
+      <div class="crumb"><button class="back" type="button" id="iBack">← กลับ</button>
+        <span class="pick" id="iCrumb"></span></div>
+      <p class="hint" id="iMeta"></p>
+      <div class="notice">นับของจริงทีละรายการ แก้จำนวนให้ตรงกับที่ได้รับจริง (− +) ขาด/เกิน ให้กด ✎ ใส่หมายเหตุ · สต๊อกจะเพิ่มตามจำนวนที่ยืนยันเท่านั้น</div>
+      <div class="lines" id="iLines"></div>
+      <div class="fields">
+        <div class="f"><label for="iDate">วันที่ของมาถึงจริง</label><input type="date" id="iDate"></div>
+        <div class="f"><label for="iNote">หมายเหตุของทั้งใบ</label>
+          <input type="text" id="iNote" placeholder="เช่น กล่องบุบ · ของมาไม่ครบ" maxlength="300"></div>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="iOk">
+        <label for="iOk" id="iOkL"></label>
+      </div>
+      <button class="go" type="button" id="iGo" disabled><span>ยืนยันรับของ</span><span class="amt" id="iAmt"></span></button>
+    </div>
   </section>
 
   <section class="view" id="v-week" hidden>
-    <div class="vh"><h2>สรุปสัปดาห์</h2><span class="c" id="weekRange"></span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="l">ขายได้ (ทั้งร้าน)</div><div class="v" id="kPcs">0</div></div>
-      <div class="kpi"><div class="l">ยอดขาย (ทั้งร้าน)</div><div class="v" id="kBaht">0</div></div>
+    <div class="vh"><h2>สรุป · Summary</h2><span class="c">ตัดยอดทุกคืนวันอาทิตย์</span></div>
+    <div class="seg" id="sumSeg">
+      <button type="button" data-t="w" aria-pressed="true">รายสัปดาห์ · Week</button>
+      <button type="button" data-t="m" aria-pressed="false">รายเดือน · โอนเงิน</button>
     </div>
-    <div class="bars" id="weekBars"></div>
-    <h3 style="font-size:.95rem;margin-bottom:.6rem" id="weekBillsH">บิลทั้งหมด</h3>
-    <div id="weekBills"></div>
+    <div id="sumW">
+      <div class="wpick">
+        <button type="button" class="wnav" id="wPrev" aria-label="สัปดาห์ก่อน">‹</button>
+        <div class="wlbl"><select id="wSel" aria-label="เลือกสัปดาห์"></select><span id="weekSub"></span></div>
+        <button type="button" class="wnav" id="wNext" aria-label="สัปดาห์ถัดไป">›</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">ขายได้ (ทั้งร้าน)</div><div class="v" id="kPcs">0</div></div>
+        <div class="kpi"><div class="l">ยอดขาย (ทั้งร้าน)</div><div class="v" id="kBaht">0</div></div>
+      </div>
+      <div class="bars" id="weekBars"></div>
+      <h3 style="font-size:.95rem;margin-bottom:.6rem" id="weekBillsH">บิลทั้งหมด</h3>
+      <div id="weekBills"></div>
+    </div>
+    <div id="sumM" hidden>
+      <p class="hint">ร้านหัก <b id="rateTxt">25%</b> จากยอดขาย แล้วโอนส่วนที่เหลือให้แบรนด์ทุกเดือน · ตัดยอดสิ้นเดือน สรุปและโอนได้ตั้งแต่วันที่ 1</p>
+      <div id="monthList"></div>
+    </div>
   </section>
 
   <section class="view" id="v-hist" hidden>
@@ -417,8 +511,8 @@ nav button[aria-current="true"]{color:var(--coral); background:var(--coral-soft)
   <nav><div class="wrap">
     <button type="button" data-v="sell" aria-current="true"><span class="ic">฿</span>ขาย</button>
     <button type="button" data-v="stock"><span class="ic">▤</span>สต๊อก</button>
-    <button type="button" data-v="recv"><span class="ic">↓</span>รับเข้า</button>
-    <button type="button" data-v="week"><span class="ic">◷</span>สัปดาห์</button>
+    <button type="button" data-v="recv"><span class="ic">↓</span>รับเข้า<span class="nb" id="navIn" hidden></span></button>
+    <button type="button" data-v="week"><span class="ic">◷</span>สรุป<span class="nb" id="navSum" hidden></span></button>
     <button type="button" data-v="hist"><span class="ic">≡</span>ประวัติ</button>
   </div></nav>
 </div>
@@ -442,6 +536,7 @@ const dlabel = iso => { const [y, m, d] = iso.split("-").map(Number); return d +
 let PIN = null, S = null, P = {}, branch = "";
 let bill = [], batch = [], rmode = "add", sCode = null, rCode = null, hFilter = "all";
 let lastDoc = null;
+let inDoc = null, inLines = [], inCid = null;
 
 /* ---------- talking to the Sheet ---------- */
 async function call(action, extra) {
@@ -472,6 +567,8 @@ const ERR = {
   "owner only": "เฉพาะเจ้าของ",
   "would go negative": "ย้อนไม่ได้ เพราะของถูกขาย/ตัดออกไปแล้วบางส่วน",
   "future date": "วันที่อยู่ในอนาคต",
+  "already done": "ใบนี้ถูกยืนยันหรือยกเลิกไปแล้ว · กด ↻",
+  "unknown item": "ไม่รู้จักรหัสสินค้า · เพิ่มในแท็บ Stock ก่อน",
   empty: "ไม่มีรายการ"
 };
 const errText = j => (ERR[j.error] || ("ผิดพลาด: " + j.error)) + (j.items && j.items.length ? " — " + j.items.slice(0, 4).join(", ") + (j.items.length > 4 ? " …" : "") : "");
@@ -491,13 +588,16 @@ function apply(j) {
   $("meName").textContent = S.me.name;
   $("meRole").textContent = S.me.role === "owner" ? "เจ้าของ" : "พนักงาน";
   $("segRecount").hidden = S.me.role !== "owner";
+  $("segSend").hidden = S.me.role !== "owner";
+  if (S.me.role !== "owner" && (rmode === "send" || rmode === "recount")) rmode = "add";
   $("histStaff").hidden = S.me.role === "owner";
   $("histRange").hidden = S.me.role !== "owner";
   $("hFrom").value = S.history.from; $("hTo").value = S.history.to;
   const rd = $("rDate"); rd.max = S.today; if (!rd.value || rd.value > S.today) rd.value = S.today;
   // drop lines from a bill/batch that no longer exist (another branch, removed row)
   bill = bill.filter(l => oh(l.code, l.colour, l.size) !== undefined);
-  batch = batch.filter(l => oh(l.code, l.colour, l.size) !== undefined);
+  batch = batch.filter(l => (rmode === "send" && P[l.code]) || oh(l.code, l.colour, l.size) !== undefined);
+  if (inDoc && !S.inbound.pending.some(d => d.no === inDoc.no)) inDoc = null;
   rerender();
 }
 
@@ -525,7 +625,7 @@ $("gateForm").addEventListener("submit", async e => {
     j.error === "offline" ? "ยังไม่เชื่อมต่อ · ตรวจสัญญาณแล้วลองใหม่" : errText(j);
 });
 function lock(msg) {
-  PIN = null; S = null; bill = []; batch = []; lastDoc = null;
+  PIN = null; S = null; bill = []; batch = []; lastDoc = null; wkStart = null; payOpen = null; slipCache = {};
   $("app").hidden = true; $("gate").hidden = false; document.body.classList.add("locked");
   $("toast").hidden = true; $("gateErr").textContent = msg || "";
   $("pin").value = ""; $("pin").focus();
@@ -544,7 +644,7 @@ async function reload(extra) {
   if (j.ok) apply(j); else if (j.error !== "pin") toast(errText(j), true);
 }
 $("reload").addEventListener("click", () => reload(histQuery()));
-$("brSel").addEventListener("change", e => { branch = e.target.value; bill = []; batch = []; reload(); });
+$("brSel").addEventListener("change", e => { branch = e.target.value; bill = []; batch = []; wkStart = null; payOpen = null; slipCache = {}; reload(); });
 
 /* ---------- stock arithmetic ---------- */
 const oh = (c, col, s) => S && S.onHand[c + "|" + col + "|" + s];
@@ -581,7 +681,7 @@ function rerender() {
   if (!S) return;
   const v = cur();
   if (v === "sell") sStep(bill.length && !$("sl3").hidden ? 3 : (!$("sl2").hidden && sCode && P[sCode] ? 2 : (bill.length ? 3 : 1)), true);
-  if (v === "recv") rStep(!$("rc3").hidden && batch.length ? 3 : (!$("rc2").hidden && rCode && P[rCode] ? 2 : 1), true);
+  if (v === "recv") rStep(!$("rc4").hidden && inDoc ? 4 : !$("rc3").hidden && batch.length ? 3 : (!$("rc2").hidden && rCode && P[rCode] ? 2 : 1), true);
   if (v === "stock") drawStock();
   if (v === "week") drawWeek();
   if (v === "hist") drawHist();
@@ -660,12 +760,13 @@ function lineList(host, arr, showMoney, mode, withNotes) {
     const d = el("div", "d");
     d.append(el("b", null, p.name),
       el("span", null, l.code + " · " + l.colour + " · " + l.size + (showMoney ? " · " + baht(p.price) + " ฿" : "") +
-        (mode === "recount" ? " · ในระบบ " + oh(l.code, l.colour, l.size) : "")));
+        (mode === "recount" ? " · ในระบบ " + oh(l.code, l.colour, l.size) : "") +
+        (mode === "send" && !has(l.code, l.colour, l.size) ? " · ใหม่" : "")));
     const ctl = el("div", "ctl");
     const m = el("button", null, "−"); m.type = "button";
     const q = el("span", "q", l.qty);
     const pl = el("button", null, "+"); pl.type = "button";
-    if (mode !== "add" && mode !== "recount") pl.disabled = l.qty >= oh(l.code, l.colour, l.size);
+    if (mode !== "add" && mode !== "recount" && mode !== "send") pl.disabled = l.qty >= oh(l.code, l.colour, l.size);
     const floor = mode === "recount" ? 0 : 1;
     m.setAttribute("aria-label", "ลด"); pl.setAttribute("aria-label", "เพิ่ม");
     m.addEventListener("click", () => { bump(arr, l.code, l.colour, l.size, -1, floor); rerender(); });
@@ -741,11 +842,12 @@ const RH = {
   add: "ของเข้าเพิ่มระหว่างงาน — บวกเข้าสต๊อก",
   return: "ส่งของกลับคลัง — ใช้อันนี้เสมอ ไม่ใช่ “ตัดออก”",
   out: "ของออกโดยไม่มีออเดอร์ — ตัวอย่าง ของมีตำหนิ พนักงานซื้อเอง ย้ายสาขา · ขายแล้วไม่ต้องตัดที่นี่",
-  recount: "เจ้าของเท่านั้น — นับจริงแล้วไม่ตรง ใส่จำนวนที่นับได้"
+  recount: "เจ้าของเท่านั้น — นับจริงแล้วไม่ตรง ใส่จำนวนที่นับได้",
+  send: "เจ้าของเท่านั้น — ใส่ของที่ส่งไปร้าน ร้านต้องกดยืนยันรับก่อน สต๊อกจึงจะเพิ่ม · สี/ไซส์ใหม่วางผ่าน “วางทั้งใบ” ได้"
 };
-const RL = { add: "บันทึกของเข้า", return: "บันทึกคืนคลัง", out: "บันทึกตัดออก", recount: "บันทึกนับใหม่" };
-const RT = { add: "ตรวจใบส่งของ", return: "ตรวจรายการคืนคลัง", out: "ตรวจรายการตัดออก", recount: "ตรวจยอดนับใหม่" };
-const RD = { add: "วันที่ของมาถึงจริง", return: "วันที่ส่งของคืน", out: "วันที่ของออก", recount: "วันที่นับ" };
+const RL = { add: "บันทึกของเข้า", return: "บันทึกคืนคลัง", out: "บันทึกตัดออก", recount: "บันทึกนับใหม่", send: "ส่งให้ร้านยืนยัน" };
+const RT = { add: "ตรวจใบส่งของ", return: "ตรวจรายการคืนคลัง", out: "ตรวจรายการตัดออก", recount: "ตรวจยอดนับใหม่", send: "ตรวจใบส่งของ (รอร้านยืนยัน)" };
+const RD = { add: "วันที่ของมาถึงจริง", return: "วันที่ส่งของคืน", out: "วันที่ของออก", recount: "วันที่นับ", send: "วันที่ส่ง" };
 document.querySelectorAll("#recvSeg button").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.r === rmode) return;
   rmode = b.dataset.r;
@@ -753,17 +855,20 @@ document.querySelectorAll("#recvSeg button").forEach(b => b.addEventListener("cl
   batch = []; batchCid = null; $("pasteOut").textContent = ""; rStep(1); sync();
 }));
 function rStep(n, keep) {
-  $("rc1").hidden = n !== 1; $("rc2").hidden = n !== 2; $("rc3").hidden = n !== 3;
+  $("rc1").hidden = n !== 1; $("rc2").hidden = n !== 2; $("rc3").hidden = n !== 3; $("rc4").hidden = n !== 4;
   $("recvHint").textContent = RH[rmode];
   $("rDateL").textContent = RD[rmode];
+  $("rSenderF").hidden = rmode !== "send";
+  if (n === 4) { drawConfirm(); if (!keep) scrollTo(0, 0); return; }
   if (n === 1) {
+    drawInbound();
     const g = $("recvStyles"); g.textContent = "";
     S.catalog.forEach(p => { const t = tile(p.code, p.name, "เหลือ " + styleTotal(p.code));
       t.addEventListener("click", () => { rCode = p.code; rStep(2); }); g.appendChild(t); });
   }
   if (n === 2) {
     const c = $("rCrumb"); c.textContent = rCode + " "; c.appendChild(el("span", null, P[rCode].name));
-    if (rmode === "recount") countGrid($("recvMatrix"), rCode); else matrix($("recvMatrix"), rCode, batch, rmode);
+    if (rmode === "recount") countGrid($("recvMatrix"), rCode); else matrix($("recvMatrix"), rCode, batch, rmode === "send" ? "add" : rmode);
   }
   if (n === 3) {
     $("batchTitle").textContent = RT[rmode];
@@ -772,6 +877,7 @@ function rStep(n, keep) {
     lineList($("batchLines"), batch, false, rmode, true);
     $("batchOkL").textContent = rmode === "recount"
       ? "ฉันนับจริงแล้ว ยอดใหม่ " + batch.length + " ช่องตามนี้"
+      : rmode === "send" ? "รายการตรงกับใบส่งของ " + pcs(batch) + " ชิ้น · ร้านต้องยืนยันรับก่อน สต๊อกจึงจะเพิ่ม"
       : "ฉันนับของครบแล้ว " + pcs(batch) + " ชิ้น" + (rmode === "add" ? " และตรงกับใบส่งของ" : "");
     $("batchAmt").textContent = rmode === "recount" ? batch.length + " ช่อง" : pcs(batch) + " ชิ้น";
     $("batchGo").textContent = RL[rmode];
@@ -791,12 +897,19 @@ $("saveBatch").addEventListener("click", async () => {
   batchCid = batchCid || cid();
   const n = pcs(batch), flagged = batch.filter(l => l.note).length, mode = rmode;
   busy(true);
-  const j = await call("save", { kind: mode, date: dt, docNote: $("rNote2").value.trim(), lines: batch, clientId: batchCid });
+  const j = mode === "send"
+    ? await call("sendInbound", { date: dt, sender: $("rSender").value.trim(), docNote: $("rNote2").value.trim(), lines: batch, clientId: batchCid })
+    : await call("save", { kind: mode, date: dt, docNote: $("rNote2").value.trim(), lines: batch, clientId: batchCid });
   busy(false);
   if (!j.ok) { if (j.error !== "pin") toast(errText(j), true); if (j.error !== "offline") batchCid = null; return; }
   batch = []; batchCid = null;
   $("rNote").value = ""; $("rNote2").value = ""; $("pasteTxt").value = ""; $("pasteOut").textContent = "";
   apply(j); rStep(1);
+  if (mode === "send") {
+    const add = j.result.added || [];
+    toast("ส่ง " + j.result.docNo + " · " + n + " ชิ้น · รอร้านยืนยัน" + (add.length ? " · เพิ่มในใบนับ " + add.length + " ช่อง" : ""));
+    return;
+  }
   lastDoc = j.result.docNo;
   toast(RL[mode] + " " + j.result.docNo + " · " + (mode === "recount" ? "" : n + " ชิ้น · ") + dt + (flagged ? " · มีหมายเหตุ " + flagged + " รายการ" : ""), false, true);
 });
@@ -823,6 +936,11 @@ function parsePaste(txt) {
     const p = P[code];
     const col = p && p.colours.find(c => normC(c[0]) === normC(colour));
     const sz = p && p.sizes.find(s => normS(s) === normS(size));
+    if (rmode === "send" && p) {
+      const nsz = sz || (normS(size) === "free" ? "Free" : size.toUpperCase().replace(/^2XL$/, "XXL").replace(/^3XL$/, "XXXL"));
+      ok.push({ code, colour: col ? col[0] : colour.replace(/\s+/g, " "), size: nsz, qty, isNew: !(col && sz && has(code, col[0], sz)) });
+      return;
+    }
     if (!col || !sz || !has(code, col[0], sz)) { unknown.push(line); return; }
     ok.push({ code, colour: col[0], size: sz, qty });
   });
@@ -839,16 +957,129 @@ $("pasteGo").addEventListener("click", () => {
       return;
     }
     let q = l.qty;
-    if (rmode !== "add") { const room = oh(l.code, l.colour, l.size) - lineQty(batch, l.code, l.colour, l.size); if (q > room) { capped.push(l.code + " · " + l.colour + " · " + l.size + " (มี " + Math.max(room, 0) + ")"); q = Math.max(room, 0); } }
+    if (rmode !== "add" && rmode !== "send") { const room = oh(l.code, l.colour, l.size) - lineQty(batch, l.code, l.colour, l.size); if (q > room) { capped.push(l.code + " · " + l.colour + " · " + l.size + " (มี " + Math.max(room, 0) + ")"); q = Math.max(room, 0); } }
     if (q > 0) bump(batch, l.code, l.colour, l.size, q);
   });
   out.appendChild(el("div", null, "อ่านได้ " + r.ok.length + " บรรทัด"));
   const list = (label, arr) => { if (!arr.length) return; const d = el("div", "bad"); d.append(el("b", null, label + " " + arr.length + " บรรทัด: ")); arr.forEach((x, i) => { if (i) d.append(" · "); d.append(el("code", null, x)); }); out.appendChild(d); };
   list("อ่านไม่ได้ · cannot be read", r.bad);
-  list("ยังไม่มีในใบนับ · not counted yet — ถ่ายรูปส่งเจ้าของ", r.unknown);
+  list(rmode === "send" ? "ไม่รู้จักรหัสสินค้า · unknown item — เพิ่มในแท็บ Stock ก่อน" : "ยังไม่มีในใบนับ · not counted yet — ถ่ายรูปส่งเจ้าของ", r.unknown);
+  const nw = r.ok.filter(l => l.isNew);
+  if (nw.length) { const d = el("div"); d.append(el("b", null, "สี/ไซส์ใหม่ " + nw.length + " บรรทัด จะเพิ่มในใบนับให้: ")); nw.forEach((l, i) => { if (i) d.append(" · "); d.append(el("code", null, l.code + " " + l.colour + " " + l.size)); }); out.appendChild(d); }
   list("ของในระบบไม่พอ ตัดให้เท่าที่มี", capped);
   sync();
   if (batch.length && !r.bad.length && !r.unknown.length && !capped.length) rStep(3);
+});
+
+/* ---------- INBOUND: deliveries waiting for the shop to confirm ---------- */
+const inPcs = d => d.lines.reduce((a, l) => a + l.qty, 0);
+function drawInbound() {
+  const host = $("inList"); host.textContent = "";
+  if (!S || !S.inbound) return;
+  S.inbound.pending.forEach(d => {
+    const c = el("div", "incard");
+    const top = el("div", "top");
+    top.append(el("span", "tag", "รอยืนยัน · Awaiting"), el("b", null, d.no));
+    c.appendChild(top);
+    c.appendChild(el("div", null, "ของส่งมา " + inPcs(d) + " ชิ้น · " + d.lines.length + " รายการ"));
+    c.appendChild(el("div", "meta", "ส่ง " + dlabel(d.shipDate) + (d.sender ? " · โดย " + d.sender : "") + (d.docNote ? " · " + d.docNote : "")));
+    const acts = el("div", "acts");
+    const go = el("button", "mini pri", "ตรวจรับของ →"); go.type = "button";
+    go.addEventListener("click", () => openConfirm(d));
+    acts.appendChild(go);
+    if (S.me.role === "owner") {
+      const x = el("button", "mini", "ยกเลิกใบนี้"); x.type = "button"; let armed = null;
+      x.addEventListener("click", async () => {
+        if (!armed) { x.classList.add("arm"); x.textContent = "แตะอีกครั้งเพื่อยกเลิก"; armed = setTimeout(() => { armed = null; x.classList.remove("arm"); x.textContent = "ยกเลิกใบนี้"; }, 4000); return; }
+        clearTimeout(armed); busy(true);
+        const j = await call("cancelInbound", { inNo: d.no }); busy(false);
+        if (!j.ok) { if (j.error !== "pin") toast(errText(j), true); return; }
+        apply(j); rStep(1); toast("ยกเลิก " + d.no + " แล้ว");
+      });
+      acts.appendChild(x);
+    }
+    c.appendChild(acts);
+    host.appendChild(c);
+  });
+  const rec = S.inbound.recent || [];
+  if (rec.length) {
+    const det = el("details", "recent");
+    det.appendChild(el("summary", null, "ใบส่งของล่าสุด (" + rec.length + ")"));
+    rec.forEach(d => {
+      const c = el("div", "incard done");
+      const top = el("div", "top");
+      top.append(el("span", "tag", d.status === "received" ? "รับแล้ว" : "ยกเลิก"), el("b", null, d.no));
+      c.appendChild(top);
+      const got = d.lines.reduce((a, l) => a + (l.receivedQty || 0), 0);
+      c.appendChild(el("div", "meta", "ส่ง " + dlabel(d.shipDate) + " · " + inPcs(d) + " ชิ้น" +
+        (d.status === "received" ? " · ร้านรับ " + got + " ชิ้น โดย " + d.receivedBy + " · " + d.receivedAt.slice(0, 10) : "")));
+      const diffs = d.lines.filter(l => d.status === "received" && l.receivedQty !== l.qty);
+      diffs.forEach(l => c.appendChild(el("div", "diff", l.code + " · " + l.colour + " · " + l.size + " — ส่ง " + l.qty + " รับ " + l.receivedQty + (l.note && !l.note.startsWith("ส่ง ") ? " · " + l.note : ""))));
+      det.appendChild(c);
+    });
+    host.appendChild(det);
+  }
+}
+function openConfirm(d) {
+  inDoc = d; inCid = null;
+  inLines = d.lines.map(l => ({ code: l.code, colour: l.colour, size: l.size, qty: l.qty, sent: l.qty, name: l.name, note: "" }));
+  $("iDate").max = S.today; $("iDate").value = S.today; $("iNote").value = "";
+  rStep(4);
+}
+function drawConfirm() {
+  if (!inDoc) { rStep(1); return; }
+  const d = inDoc, c = $("iCrumb"); c.textContent = d.no + " ";
+  c.appendChild(el("span", null, "ส่ง " + dlabel(d.shipDate)));
+  $("iMeta").textContent = (d.sender ? "ผู้ส่ง " + d.sender + " · " : "") + (d.docNote || "") ;
+  const host = $("iLines"); host.textContent = "";
+  inLines.forEach(l => {
+    const row = el("div", "ln" + (l.qty !== l.sent ? " short" : ""));
+    const dd = el("div", "d"); dd.append(el("b", null, l.name), el("span", null, l.code + " · " + l.colour + " · " + l.size));
+    const exp = el("span", "exp", "ส่ง " + l.sent);
+    const ctl = el("div", "ctl");
+    const m = el("button", null, "−"); m.type = "button"; m.setAttribute("aria-label", "ลด");
+    const q = el("span", "q", l.qty);
+    const pl = el("button", null, "+"); pl.type = "button"; pl.setAttribute("aria-label", "เพิ่ม");
+    m.disabled = l.qty <= 0;
+    m.addEventListener("click", () => { l.qty = Math.max(0, l.qty - 1); drawConfirm(); });
+    pl.addEventListener("click", () => { l.qty += 1; drawConfirm(); });
+    ctl.append(m, q, pl);
+    const nb = el("button", "nbtn" + (l.note ? " nhas" : ""), "✎"); nb.type = "button"; nb.setAttribute("aria-label", "หมายเหตุ");
+    row.append(dd, exp, ctl, nb); host.appendChild(row);
+    if (l.note) host.appendChild(el("div", "shownote", "หมายเหตุ · " + l.note));
+    const panel = el("div", "lnote"); panel.hidden = !l._open;
+    const qk = el("div", "qk"), inp = el("input"); inp.type = "text"; inp.maxLength = 200; inp.value = l.note; inp.placeholder = "เช่น ขาด 1 ชิ้น";
+    QUICK.forEach(w => { const b = el("button", null, w); b.type = "button"; b.addEventListener("click", () => { l.note = w; drawConfirm(); }); qk.appendChild(b); });
+    inp.addEventListener("change", () => { l.note = inp.value.trim(); drawConfirm(); });
+    panel.append(qk, inp); host.appendChild(panel);
+    nb.addEventListener("click", () => { l._open = !l._open; drawConfirm(); });
+  });
+  const sent = inLines.reduce((a, l) => a + l.sent, 0), got = inLines.reduce((a, l) => a + l.qty, 0);
+  const diff = inLines.filter(l => l.qty !== l.sent).length;
+  const t = el("div", "tot");
+  t.append(el("span", "l", "ส่งมา " + sent + " · รับจริง " + got + (diff ? " · ต่าง " + diff + " รายการ" : "")), el("span", "v", got + " ชิ้น"));
+  host.appendChild(t);
+  $("iOkL").textContent = "ฉันนับของจริงแล้ว ได้รับ " + got + " ชิ้น" + (got !== sent ? " (ใบส่งของ " + sent + " ชิ้น)" : " ตรงกับใบส่งของ");
+  $("iAmt").textContent = got + " ชิ้น";
+  $("iOk").checked = false; $("iGo").disabled = true;
+}
+$("iBack").addEventListener("click", () => { inDoc = null; rStep(1); });
+$("iOk").addEventListener("change", e => { $("iGo").disabled = !e.target.checked; });
+$("iGo").addEventListener("click", async () => {
+  if (!inDoc) return;
+  const dt = $("iDate").value || S.today;
+  if (dt > S.today) { toast("วันที่อยู่ในอนาคต", true); return; }
+  inCid = inCid || cid();
+  const no = inDoc.no, got = inLines.reduce((a, l) => a + l.qty, 0);
+  busy(true);
+  const j = await call("confirmInbound", { inNo: no, date: dt, docNote: $("iNote").value.trim(),
+    lines: inLines.map(l => ({ code: l.code, colour: l.colour, size: l.size, qty: l.qty, note: l.note })), clientId: inCid });
+  busy(false);
+  if (!j.ok) { if (j.error !== "pin") toast(errText(j), true); if (j.error !== "offline") inCid = null; return; }
+  inDoc = null; inLines = []; inCid = null;
+  apply(j); rStep(1);
+  lastDoc = j.result.docNo !== no ? j.result.docNo : null;
+  toast("รับของตาม " + no + " แล้ว · " + got + " ชิ้น" + (j.result.short ? " · ขาด " + j.result.short + " ชิ้น" : ""), false, !!lastDoc);
 });
 
 /* ---------- STOCK ---------- */
@@ -914,31 +1145,206 @@ function billBox(b, opts) {
   }
   return box;
 }
+/* ---------- SUMMARY: weeks (Mon–Sun) and months (pay the brand) ---------- */
+const TH_MON_FULL = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const EN_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const monthTH = m => TH_MON_FULL[+m.slice(5, 7) - 1] + " " + (+m.slice(0, 4) + 543);
+const monthEN = m => EN_MON[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const monday = iso => { const d = new Date(iso + "T12:00:00Z"); return addDays(iso, -((d.getUTCDay() + 6) % 7)); };
+const money2 = n => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ST = { open: "กำลังขาย · Open", due: "รอโอน · To pay", submitted: "ส่งหลักฐานแล้ว รอตรวจ · Sent", confirmed: "ได้รับเงินแล้ว · Paid", rejected: "ไม่ผ่าน ส่งใหม่ · Resend", nothing: "ไม่มียอดขาย · No sales" };
+let sumTab = "w", wkStart = null, payOpen = null, slipCache = {};
+document.querySelectorAll("#sumSeg button").forEach(b => b.addEventListener("click", () => {
+  sumTab = b.dataset.t;
+  document.querySelectorAll("#sumSeg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  drawWeek(); scrollTo(0, 0);
+}));
+$("wPrev").addEventListener("click", () => { wkStart = addDays(wkStart, -7); drawWeek(); });
+$("wNext").addEventListener("click", () => { wkStart = addDays(wkStart, 7); drawWeek(); });
+$("wSel").addEventListener("change", e => { wkStart = e.target.value; drawWeek(); });
 function drawWeek() {
-  const W = S.week;
-  const pcsAll = W.days.reduce((a, d) => a + d.pcs, 0), bahtAll = W.days.reduce((a, d) => a + d.baht, 0);
-  $("kPcs").innerHTML = ""; $("kPcs").append(String(pcsAll), " ", el("small", null, "ชิ้น"));
-  $("kBaht").innerHTML = ""; $("kBaht").append(baht(bahtAll), " ", el("small", null, "฿"));
-  $("weekRange").textContent = dlabel(W.from) + " – " + dlabel(W.to);
-  const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const iso = isoBkk(Date.parse(W.to + "T12:00:00+07:00") - i * 864e5 - 7 * 36e5 + 7 * 36e5);
-    const d = new Date(iso + "T12:00:00Z");
-    days.push({ iso, d, q: W.days.filter(x => x.date === iso).reduce((a, x) => a + x.pcs, 0), now: i === 0 });
+  $("sumW").hidden = sumTab !== "w"; $("sumM").hidden = sumTab !== "m";
+  if (sumTab === "m") { drawMonths(); return; }
+  const thisMon = monday(S.today);
+  if (!wkStart || wkStart > thisMon) wkStart = thisMon;
+  const days = S.sales.days, to = addDays(wkStart, 6);
+  const first = Object.keys(days).sort()[0] || S.today;
+  $("wPrev").disabled = wkStart <= monday(((S.branches.find(x => x.branch === branch) || {}).opened || first) < first ? (S.branches.find(x => x.branch === branch) || {}).opened : first);
+  $("wNext").disabled = wkStart >= thisMon;
+  const list = [];
+  for (let i = 0; i < 7; i++) { const iso = addDays(wkStart, i); const x = days[iso] || { pcs: 0, baht: 0 }; list.push({ iso, q: x.pcs, b: x.baht }); }
+  const pcsAll = list.reduce((a, d) => a + d.q, 0), bahtAll = list.reduce((a, d) => a + d.b, 0);
+  $("kPcs").textContent = ""; $("kPcs").append(String(pcsAll), " ", el("small", null, "ชิ้น"));
+  $("kBaht").textContent = ""; $("kBaht").append(baht(bahtAll), " ", el("small", null, "฿"));
+  // every Monday–Sunday week from the first sale (or opening) to this week
+  const sel = $("wSel"); sel.textContent = "";
+  const open0 = (S.branches.find(x => x.branch === branch) || {}).opened || first;
+  const startMon = monday(open0 < first ? open0 : first);
+  for (let w = thisMon; w >= startMon; w = addDays(w, -7)) {
+    let p = 0, b = 0;
+    for (let i = 0; i < 7; i++) { const x = days[addDays(w, i)]; if (x) { p += x.pcs; b += x.baht; } }
+    const e6 = addDays(w, 6), sameM = w.slice(5, 7) === e6.slice(5, 7);
+    const rng = (sameM ? String(+w.slice(8)) : dlabel(w)) + "–" + dlabel(e6);
+    const o = el("option", null, rng + " · " + baht(b) + " ฿" + (w === thisMon ? " · นี้" : ""));
+    o.value = w; o.selected = w === wkStart; sel.appendChild(o);
   }
-  const max = Math.max(1, ...days.map(x => x.q));
+  $("weekSub").textContent = wkStart === thisMon ? "สัปดาห์นี้ · this week" : (to < S.today ? "ตัดยอดแล้ว · closed" : "");
+  const max = Math.max(1, ...list.map(x => x.q));
   const bars = $("weekBars"); bars.textContent = "";
-  days.forEach(x => {
+  list.forEach(x => {
+    const d = new Date(x.iso + "T12:00:00Z");
     const r = el("div", "bar");
-    const t = el("span", "t"), f = el("span", "fl" + (x.now ? " today" : ""));
-    f.style.width = (x.q ? Math.round(x.q / max * 100) : 0) + "%"; t.appendChild(f);
-    r.append(el("span", "d", TH_DAY[x.d.getUTCDay()] + " " + x.d.getUTCDate()), t, el("span", "v", x.q || "–"));
+    const t = el("span", "t"), f = el("span", "fl" + (x.iso === S.today ? " today" : ""));
+    f.style.width = (x.q ? Math.max(4, Math.round(x.q / max * 100)) : 0) + "%"; t.appendChild(f);
+    const v = el("span", "v");
+    if (x.q) { v.append(el("b", null, x.q + " ชิ้น"), el("small", null, baht(x.b) + " ฿")); } else v.textContent = "–";
+    r.append(el("span", "d", TH_DAY[d.getUTCDay()] + " " + d.getUTCDate()), t, v);
     bars.appendChild(r);
   });
-  $("weekBillsH").textContent = S.me.role === "owner" ? "บิลทั้งหมด" : "บิลของคุณ";
+  $("weekBillsH").textContent = S.me.role === "owner" ? "บิลทั้งหมดในสัปดาห์" : "บิลของคุณในสัปดาห์";
   const host = $("weekBills"); host.textContent = "";
-  if (!W.bills.length) { host.appendChild(el("div", "empty", "ยังไม่มีบิลสัปดาห์นี้")); return; }
-  W.bills.forEach(b => host.appendChild(billBox(b)));
+  const bills = S.sales.bills.filter(b => b.date >= wkStart && b.date <= to);
+  if (!bills.length) { host.appendChild(el("div", "empty", "ไม่มีบิลในสัปดาห์นี้")); return; }
+  bills.forEach(b => host.appendChild(billBox(b)));
+}
+function sumRow(label, value, cls) { const r = el("div", "row" + (cls ? " " + cls : "")); r.append(el("span", null, label), el("span", "n", value)); return r; }
+function drawMonths() {
+  const SM = S.summary; $("rateTxt").textContent = SM.rate + "%";
+  const host = $("monthList"); host.textContent = "";
+  if (!SM.months.length) { host.appendChild(el("div", "empty", "ยังไม่มียอดขาย")); return; }
+  SM.months.forEach(m => host.appendChild(monthCard(m)));
+}
+function monthText(m) {
+  return [
+    "APPEAL × " + branch + " · สรุปยอดขาย " + monthTH(m.month),
+    "ช่วง " + dlabel(m.from) + " – " + dlabel(m.to) + " " + (+m.month.slice(0, 4) + 543),
+    "ยอดขาย " + money2(m.sales) + " บาท (" + m.pcs + " ชิ้น)",
+    "หักค่าคอมมิชชั่นร้าน " + m.rate + "% = " + money2(m.commission) + " บาท",
+    "ยอดโอนให้แบรนด์ " + money2(m.transfer) + " บาท",
+    "สถานะ: " + ST[m.status]
+  ].join("\n");
+}
+function monthCard(m) {
+  const c = el("div", "mcard");
+  const h = el("div", "mh");
+  h.append(el("h3", null, monthTH(m.month)), el("span", "st " + m.status, ST[m.status]),
+    el("span", "per", monthEN(m.month) + " · " + dlabel(m.from) + " – " + dlabel(m.to) + (m.closed ? " · ตัดยอดแล้ว" : " · ยังไม่ตัดยอด")));
+  c.appendChild(h);
+  const box = el("div", "sumbox");
+  box.append(sumRow("ยอดขาย · Sales (" + m.pcs + " ชิ้น)", money2(m.sales) + " ฿"),
+    sumRow("ร้านหัก " + m.rate + "% · Partner keeps", "− " + money2(m.commission) + " ฿"));
+  const pay = el("div", "pay"); pay.append(el("b", null, m.closed ? "ยอดโอนให้แบรนด์ · Transfer" : "ยอดโอนถึงตอนนี้ · So far"), el("span", "n", money2(m.transfer) + " ฿"));
+  box.appendChild(pay); c.appendChild(box);
+  if (m.weeks.length) {
+    const wk = el("div", "wk");
+    m.weeks.forEach(w => { const r = el("div", "r"); r.append(el("span", null, "จ " + dlabel(w.from) + " – อา " + dlabel(w.to) + " · " + w.pcs + " ชิ้น"), el("span", null, money2(w.sales))); wk.appendChild(r); });
+    c.appendChild(wk);
+  }
+  if (!m.closed) c.appendChild(el("p", "hint", "ตัดยอดวันที่ " + dlabel(m.to) + " · สรุปและโอนได้ตั้งแต่วันที่ 1 เดือนถัดไป"));
+  if (m.pay) {
+    const p = m.pay, info = el("div", "payinfo" + (m.status === "rejected" ? " bad" : ""));
+    info.append(el("div", null, "โอน " + money2(p.amount) + " ฿ วันที่ " + dlabel(p.transferDate) + " · ส่งโดย " + p.submittedBy + " " + p.submittedAt.slice(0, 16).replace("T", " ")));
+    if (p.note) info.append(el("div", null, "หมายเหตุ · " + p.note));
+    if (Math.abs(p.amount - m.transfer) >= 0.01) info.append(el("div", null, "ยอดโอนต่างจากสรุป " + money2(p.amount - m.transfer) + " ฿"));
+    if (p.checkedBy) info.append(el("div", null, (m.status === "confirmed" ? "ยืนยันโดย " : "ตรวจโดย ") + p.checkedBy + " " + p.checkedAt.slice(0, 10) + (p.checkNote ? " · " + p.checkNote : "")));
+    c.appendChild(info);
+  }
+  const act = el("div", "mact");
+  const cp = el("button", "mini", "คัดลอกสรุป · Copy"); cp.type = "button";
+  cp.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(monthText(m)); toast("คัดลอกสรุปแล้ว วางใน LINE ได้เลย"); }
+    catch (e) { toast("คัดลอกไม่ได้ · แคปหน้าจอแทนได้", true); }
+  });
+  act.appendChild(cp);
+  const canSend = m.closed && ["due", "rejected", "submitted"].includes(m.status) && m.sales > 0;
+  if (canSend) {
+    const b = el("button", "mini pri", m.status === "submitted" ? "ส่งหลักฐานใหม่" : "ส่งหลักฐานการโอน · Send slip"); b.type = "button";
+    b.addEventListener("click", () => { payOpen = payOpen === m.month ? null : m.month; drawMonths(); });
+    act.appendChild(b);
+  }
+  if (S.me.role === "owner" && m.pay && m.pay.hasFile) {
+    const v = el("button", "mini", slipCache[m.month] ? "ซ่อนสลิป" : "ดูสลิป · View slip"); v.type = "button";
+    v.addEventListener("click", async () => {
+      if (slipCache[m.month]) { delete slipCache[m.month]; drawMonths(); return; }
+      v.disabled = true; v.textContent = "กำลังโหลด…";
+      const j = await call("payImage", { month: m.month });
+      if (!j.ok) { v.disabled = false; v.textContent = "ดูสลิป · View slip"; toast(errText(j), true); return; }
+      slipCache[m.month] = j.dataUrl; drawMonths();
+    });
+    act.appendChild(v);
+  }
+  if (S.me.role === "owner" && m.status === "submitted") {
+    const ok = el("button", "mini sea", "ยืนยันได้รับเงิน · Confirm"); ok.type = "button";
+    ok.addEventListener("click", () => payCheck(m, true, ""));
+    const no = el("button", "mini", "ไม่ตรง ส่งกลับ"); no.type = "button";
+    no.addEventListener("click", () => {
+      const f = el("div", "payform"); const inp = el("input"); inp.type = "text"; inp.placeholder = "เหตุผล เช่น ยอดไม่ตรง / ยังไม่เข้าบัญชี"; inp.maxLength = 300;
+      const go = el("button", "mini pri", "ส่งกลับให้ร้าน"); go.type = "button"; go.style.margin = "0";
+      go.addEventListener("click", () => payCheck(m, false, inp.value.trim()));
+      f.append(field("เหตุผล · Reason", inp), go); no.replaceWith(f); inp.focus();
+    });
+    act.append(ok, no);
+  }
+  c.appendChild(act);
+  if (slipCache[m.month]) { const img = el("img", "slip"); img.src = slipCache[m.month]; img.alt = "สลิปการโอน " + m.month; img.style.marginTop = ".8rem"; c.appendChild(img); }
+  if (payOpen === m.month && canSend) c.appendChild(payForm(m));
+  return c;
+}
+function payForm(m) {
+  const f = el("div", "payform");
+  const drop = el("label", "drop"); const file = el("input"); file.type = "file"; file.accept = "image/*";
+  const dl = el("span", null, "📷 เลือกรูปสลิป / แคปหน้าจอ · Choose slip photo");
+  drop.append(file, dl);
+  const prev = el("img", "slip"); prev.hidden = true; prev.alt = "ตัวอย่างสลิป";
+  const amt = el("input"); amt.type = "number"; amt.inputMode = "decimal"; amt.step = "0.01"; amt.min = "0"; amt.value = m.transfer.toFixed(2);
+  const dt = el("input"); dt.type = "date"; dt.max = S.today; dt.value = S.today;
+  const note = el("input"); note.type = "text"; note.maxLength = 300; note.placeholder = "เช่น โอนจาก SCB";
+  const r2 = el("div", "r2"); r2.append(field("ยอดที่โอน (บาท)", amt), field("วันที่โอน", dt));
+  const go = el("button", "go", null); go.type = "button"; go.disabled = true;
+  go.append(el("span", null, "ส่งหลักฐาน · Submit"), el("span", "amt", ""));
+  const msg = el("div", "hint"); msg.style.margin = "0";
+  let dataUrl = null;
+  file.addEventListener("change", async () => {
+    const fl = file.files && file.files[0]; if (!fl) return;
+    dl.textContent = "กำลังย่อรูป…";
+    try { dataUrl = await shrink(fl); prev.src = dataUrl; prev.hidden = false; dl.textContent = "📷 เปลี่ยนรูป · Change photo"; go.disabled = false; }
+    catch (e) { dataUrl = null; dl.textContent = "เปิดรูปนี้ไม่ได้ ลองรูปอื่น"; go.disabled = true; }
+  });
+  go.addEventListener("click", async () => {
+    if (!dataUrl) return;
+    const a = Number(amt.value);
+    if (!(a > 0)) { msg.textContent = "ใส่ยอดที่โอน"; return; }
+    busy(true);
+    const j = await call("payProof", { month: m.month, amount: a, transferDate: dt.value, note: note.value.trim(), image: dataUrl });
+    busy(false);
+    if (!j.ok) { if (j.error !== "pin") msg.textContent = PERR[j.error] || errText(j); return; }
+    payOpen = null; apply(j); toast("ส่งหลักฐาน " + monthTH(m.month) + " แล้ว · รอเจ้าของตรวจ");
+  });
+  f.append(drop, prev, r2, field("หมายเหตุ", note), go, msg);
+  return f;
+}
+const PERR = { "month open": "เดือนนี้ยังไม่ตัดยอด", "already confirmed": "เดือนนี้ยืนยันรับเงินแล้ว", "bad amount": "ใส่ยอดที่โอน", "bad date": "วันที่โอนไม่ถูกต้อง", "no image": "เลือกรูปสลิปก่อน", "image too big": "รูปใหญ่เกินไป" };
+async function payCheck(m, ok, note) {
+  busy(true);
+  const j = await call("payCheck", { month: m.month, ok, note });
+  busy(false);
+  if (!j.ok) { if (j.error !== "pin") toast(errText(j), true); return; }
+  apply(j); toast(ok ? "ยืนยันรับเงิน " + monthTH(m.month) + " แล้ว" : "ส่งกลับให้ร้านแล้ว");
+}
+/* phone photos are large: send a JPEG no wider than 1600px */
+function shrink(f) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+      const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); res(cv.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
+    img.src = url;
+  });
 }
 
 /* ---------- HISTORY ---------- */
@@ -1069,6 +1475,10 @@ $("undo").addEventListener("click", () => { $("toast").hidden = true; if (lastDo
 function busy(on) { $("busy").hidden = !on; document.querySelectorAll(".go").forEach(b => { if (on) b.dataset.was = b.disabled; b.disabled = on || b.dataset.was === "true"; }); }
 function sync() {
   if (!S) return;
+  const np = S.inbound ? S.inbound.pending.length : 0;
+  $("navIn").hidden = !np; $("navIn").textContent = np;
+  const ns = S.summary ? S.summary.months.filter(m => S.me.role === "owner" ? m.status === "submitted" : (m.status === "due" || m.status === "rejected")).length : 0;
+  $("navSum").hidden = !ns; $("navSum").textContent = ns;
   $("onhand").textContent = grand();
   const inRecv = cur() === "recv";
   const bar = $("cartBar");
