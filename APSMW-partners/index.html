@@ -237,12 +237,45 @@ details.paste .f{margin-top:.7rem}
 .st.open{color:var(--soft)} .st.due{color:#fff; background:var(--coral); border-color:var(--coral)}
 .st.submitted{color:var(--sea); background:var(--sea-soft)} .st.confirmed{color:#fff; background:var(--sea); border-color:var(--sea)}
 .st.rejected{color:var(--coral); background:var(--coral-soft)} .st.nothing{color:var(--faint)}
+.st.partial{color:var(--coral); background:var(--coral-soft)}
+.slips{margin-top:.75rem; display:grid; gap:.5rem}
+.slips>h4{margin:0; font-size:.8rem; font-weight:600; color:var(--soft)}
+.sl{border:1px solid var(--line); border-left:3px solid var(--sea); border-radius:0 10px 10px 0; padding:.55rem .7rem; font-size:.84rem; display:grid; gap:.3rem}
+.sl.confirmed{background:var(--sea-soft)}
+.sl.rejected{border-left-color:var(--coral); background:var(--coral-soft)}
+.sl .top{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; flex-wrap:wrap}
+.sl .top .n{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:.95rem; white-space:nowrap}
+.sl .meta{color:var(--soft); font-size:.78rem}
+.sl .acts{display:flex; gap:.4rem; flex-wrap:wrap}
+.sl .acts .mini{margin:0}
+.sumbox .row.left .n{color:var(--coral); font-weight:600}
+.sumbox .row.done .n{color:var(--sea); font-weight:600}
+.pslip{border:1px solid var(--line); border-radius:12px; padding:.6rem; display:grid; grid-template-columns:72px 1fr; gap:.6rem; align-items:start}
+.pslip img{width:72px; height:96px; object-fit:cover; border-radius:8px; border:1px solid var(--line)}
+.pslip .fs{display:grid; gap:.45rem; min-width:0}
+.pslip .r2{grid-template-columns:1fr 1fr; gap:.45rem}
+.pslip .r2 input{min-width:0; font-family:var(--mono); font-variant-numeric:tabular-nums}
+@media (max-width:420px){.pslip{grid-template-columns:56px 1fr}.pslip img{width:56px;height:76px}.pslip .r2{grid-template-columns:1fr}}
+.pslip .x{justify-self:end; background:none; border:0; color:var(--soft); font:inherit; font-size:.8rem; cursor:pointer; padding:0}
+.pslip.sent{opacity:.55}
 .sumbox{border-radius:12px; background:var(--line-soft); padding:.85rem .9rem; display:grid; gap:.35rem}
 .sumbox .row{display:flex; justify-content:space-between; gap:.6rem; font-size:.9rem}
 .sumbox .row .n{font-family:var(--mono)}
 .sumbox .pay{border-top:1px solid var(--line); margin-top:.3rem; padding-top:.55rem; display:flex; justify-content:space-between; align-items:baseline; gap:.6rem}
 .sumbox .pay b{font-size:.92rem}
 .sumbox .pay .n{font-family:var(--mono); font-size:1.3rem; font-weight:600; color:var(--coral); white-space:nowrap}
+.items{margin:.2rem 0 1.2rem; font-size:.84rem}
+.items h3,.items h4{font-size:.95rem; font-weight:500; margin:0 0 .5rem}
+.items h4{font-size:.8rem; font-weight:600; color:var(--soft); margin-top:.8rem}
+.items .ir{display:grid; grid-template-columns:1fr auto; gap:.1rem .6rem; padding:.42rem 0; border-top:1px dashed var(--line)}
+.items .ir .k{font-family:var(--mono); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.items .ir .k .c{font-family:var(--f); font-weight:400}
+.items .ir .m{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+.items .ir .m b{font-weight:600}
+.items .ir .nm{grid-column:1/-1; color:var(--soft); font-size:.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.items .tot{display:flex; justify-content:space-between; gap:.6rem; border-top:1px solid var(--ink); padding-top:.5rem; margin-top:.1rem; font-weight:600}
+.items .tot .m{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+.items .tot .m b{color:var(--coral)}
 .wk{margin-top:.7rem; font-size:.82rem}
 .wk .r{display:flex; justify-content:space-between; gap:.5rem; padding:.28rem 0; border-top:1px dashed var(--line)}
 .wk .r span:last-child{font-family:var(--mono)}
@@ -474,6 +507,7 @@ nav .nb{position:absolute; top:.15rem; right:calc(50% - 1.4rem); background:var(
         <div class="kpi"><div class="l">ยอดขาย (ทั้งร้าน)</div><div class="v" id="kBaht">0</div></div>
       </div>
       <div class="bars" id="weekBars"></div>
+      <div class="items" id="weekItems"></div>
       <h3 style="font-size:.95rem;margin-bottom:.6rem" id="weekBillsH">บิลทั้งหมด</h3>
       <div id="weekBills"></div>
     </div>
@@ -1192,7 +1226,8 @@ const monthEN = m => EN_MON[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const monday = iso => { const d = new Date(iso + "T12:00:00Z"); return addDays(iso, -((d.getUTCDay() + 6) % 7)); };
 const money2 = n => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const ST = { open: "กำลังขาย · Open", due: "รอโอน · To pay", submitted: "ส่งหลักฐานแล้ว รอตรวจ · Sent", confirmed: "ได้รับเงินแล้ว · Paid", rejected: "ไม่ผ่าน ส่งใหม่ · Resend", nothing: "ไม่มียอดขาย · No sales" };
+const ST = { open: "กำลังขาย · Open", due: "รอโอน · To pay", partial: "โอนแล้วบางส่วน · Part paid", submitted: "ส่งหลักฐานแล้ว รอตรวจ · Sent", confirmed: "ได้รับเงินแล้ว · Paid", rejected: "ไม่ผ่าน ส่งใหม่ · Resend", nothing: "ไม่มียอดขาย · No sales" };
+const SLIP_ST = { submitted: "รอตรวจ · Checking", confirmed: "ยืนยันแล้ว · OK", rejected: "ไม่ผ่าน · Returned" };
 let sumTab = "w", wkStart = null, payOpen = null, slipCache = {};
 document.querySelectorAll("#sumSeg button").forEach(b => b.addEventListener("click", () => {
   sumTab = b.dataset.t;
@@ -1241,11 +1276,43 @@ function drawWeek() {
     r.append(el("span", "d", TH_DAY[d.getUTCDay()] + " " + d.getUTCDate()), t, v);
     bars.appendChild(r);
   });
+  const wItems = {};
+  S.summary.months.forEach(mo => mo.weeks.filter(w => w.from === wkStart).forEach(w => (w.items || []).forEach(it => {
+    const k = [it.code, it.size, it.colour, it.price].join("|");
+    const x = wItems[k] || (wItems[k] = Object.assign({}, it, { qty: 0, amount: 0 }));
+    x.qty += it.qty; x.amount += it.amount;
+  })));
+  const wl = Object.values(wItems).sort((a, b) => a.code.localeCompare(b.code) || sizeRank(a.size) - sizeRank(b.size) || a.colour.localeCompare(b.colour) || a.price - b.price);
+  const wi = $("weekItems"); wi.textContent = "";
+  wi.appendChild(el("h3", null, "รายการที่ขาย · Items sold"));
+  itemsInto(wi, wl);
   $("weekBillsH").textContent = S.me.role === "owner" ? "บิลทั้งหมดในสัปดาห์" : "บิลของคุณในสัปดาห์";
   const host = $("weekBills"); host.textContent = "";
   const bills = S.sales.bills.filter(b => b.date >= wkStart && b.date <= to);
   if (!bills.length) { host.appendChild(el("div", "empty", "ไม่มีบิลในสัปดาห์นี้")); return; }
   bills.forEach(b => host.appendChild(billBox(b)));
+}
+const SIZE_ORDER = ["xxs", "xs", "s", "m", "l", "xl", "xxl", "xxxl", "4xl", "5xl", "free"];
+function sizeRank(z) { const i = SIZE_ORDER.indexOf(String(z).toLowerCase()); return i < 0 ? 99 : i; }
+/* AC028 · L · Blue      2 × 590 = 1,180 */
+function itemsInto(host, list) {
+  if (!list.length) { host.appendChild(el("div", "empty", "ยังไม่มีรายการขาย")); return; }
+  let q = 0, a = 0;
+  list.forEach(it => {
+    q += it.qty; a += it.amount;
+    const r = el("div", "ir");
+    const k = el("span", "k", it.code + " " + it.size + " "); k.appendChild(el("span", "c", it.colour));
+    const m = el("span", "m", it.qty + " × " + baht(it.price) + " = "); m.appendChild(el("b", null, baht(it.amount)));
+    r.append(k, m);
+    if (it.name) r.appendChild(el("span", "nm", it.name));
+    host.appendChild(r);
+  });
+  const t = el("div", "tot"); const tm = el("span", "m", q + " ชิ้น · "); tm.appendChild(el("b", null, baht(a) + " ฿"));
+  t.append(el("span", null, "รวม · Total"), tm);
+  host.appendChild(t);
+}
+function itemsText(list) {
+  return list.map(it => it.code + " " + it.size + " " + it.colour + " " + it.qty + " ชิ้น × " + baht(it.price) + " = " + baht(it.amount) + " บาท");
 }
 function sumRow(label, value, cls) { const r = el("div", "row" + (cls ? " " + cls : "")); r.append(el("span", null, label), el("span", "n", value)); return r; }
 function drawMonths() {
@@ -1258,9 +1325,13 @@ function monthText(m) {
   return [
     "APPEAL × " + branch + " · สรุปยอดขาย " + monthTH(m.month),
     "ช่วง " + dlabel(m.from) + " – " + dlabel(m.to) + " " + (+m.month.slice(0, 4) + 543),
-    "ยอดขาย " + money2(m.sales) + " บาท (" + m.pcs + " ชิ้น)",
+    "",
+    ...itemsText(m.items || []),
+    "รวม " + m.pcs + " ชิ้น = " + money2(m.sales) + " บาท",
+    "",
     "หักค่าคอมมิชชั่นร้าน " + m.rate + "% = " + money2(m.commission) + " บาท",
     "ยอดโอนให้แบรนด์ " + money2(m.transfer) + " บาท",
+    ...(m.sent ? ["โอนแล้ว " + money2(m.sent) + " บาท (" + m.slips.filter(p => p.status !== "rejected").length + " สลิป)" + (m.left > 0.005 ? " · คงเหลือ " + money2(m.left) + " บาท" : "")] : []),
     "สถานะ: " + ST[m.status]
   ].join("\n");
 }
@@ -1274,20 +1345,29 @@ function monthCard(m) {
   box.append(sumRow("ยอดขาย · Sales (" + m.pcs + " ชิ้น)", money2(m.sales) + " ฿"),
     sumRow("ร้านหัก " + m.rate + "% · Partner keeps", "− " + money2(m.commission) + " ฿"));
   const pay = el("div", "pay"); pay.append(el("b", null, m.closed ? "ยอดโอนให้แบรนด์ · Transfer" : "ยอดโอนถึงตอนนี้ · So far"), el("span", "n", money2(m.transfer) + " ฿"));
-  box.appendChild(pay); c.appendChild(box);
+  box.appendChild(pay);
+  if (m.slips.length && m.closed) {
+    box.append(sumRow("โอนแล้ว · Sent (" + m.slips.filter(p => p.status !== "rejected").length + " สลิป)", money2(m.sent) + " ฿"));
+    if (m.left > 0.005) box.append(sumRow("คงเหลือต้องโอน · Still to pay", money2(m.left) + " ฿", "left"));
+    else if (m.left < -0.005) box.append(sumRow("โอนเกิน · Over by", money2(-m.left) + " ฿", "left"));
+    else box.append(sumRow("ครบยอดแล้ว · Full amount sent", "✓", "done"));
+  }
+  c.appendChild(box);
   if (m.weeks.length) {
     const wk = el("div", "wk");
     m.weeks.forEach(w => { const r = el("div", "r"); r.append(el("span", null, "จ " + dlabel(w.from) + " – อา " + dlabel(w.to) + " · " + w.pcs + " ชิ้น"), el("span", null, money2(w.sales))); wk.appendChild(r); });
     c.appendChild(wk);
   }
+  if (m.items && m.items.length) {
+    const ib = el("div", "items"); ib.appendChild(el("h4", null, "รายการที่ขาย · Items sold"));
+    itemsInto(ib, m.items); c.appendChild(ib);
+  }
   if (!m.closed) c.appendChild(el("p", "hint", "ตัดยอดวันที่ " + dlabel(m.to) + " · สรุปและโอนได้ตั้งแต่วันที่ 1 เดือนถัดไป"));
-  if (m.pay) {
-    const p = m.pay, info = el("div", "payinfo" + (m.status === "rejected" ? " bad" : ""));
-    info.append(el("div", null, "โอน " + money2(p.amount) + " ฿ วันที่ " + dlabel(p.transferDate) + " · ส่งโดย " + p.submittedBy + " " + p.submittedAt.slice(0, 16).replace("T", " ")));
-    if (p.note) info.append(el("div", null, "หมายเหตุ · " + p.note));
-    if (Math.abs(p.amount - m.transfer) >= 0.01) info.append(el("div", null, "ยอดโอนต่างจากสรุป " + money2(p.amount - m.transfer) + " ฿"));
-    if (p.checkedBy) info.append(el("div", null, (m.status === "confirmed" ? "ยืนยันโดย " : "ตรวจโดย ") + p.checkedBy + " " + p.checkedAt.slice(0, 10) + (p.checkNote ? " · " + p.checkNote : "")));
-    c.appendChild(info);
+  if (m.slips.length) {
+    const list = el("div", "slips");
+    list.appendChild(el("h4", null, "สลิปการโอน · Payment slips (" + m.slips.length + ")"));
+    m.slips.forEach((p, i) => list.appendChild(slipRow(m, p, i)));
+    c.appendChild(list);
   }
   const act = el("div", "mact");
   const cp = el("button", "mini", "คัดลอกสรุป · Copy"); cp.type = "button";
@@ -1296,80 +1376,132 @@ function monthCard(m) {
     catch (e) { toast("คัดลอกไม่ได้ · แคปหน้าจอแทนได้", true); }
   });
   act.appendChild(cp);
-  const canSend = m.closed && ["due", "rejected", "submitted"].includes(m.status) && m.sales > 0;
+  const canSend = m.closed && m.sales > 0 && m.status !== "confirmed";
   if (canSend) {
-    const b = el("button", "mini pri", m.status === "submitted" ? "ส่งหลักฐานใหม่" : "ส่งหลักฐานการโอน · Send slip"); b.type = "button";
+    const b = el("button", "mini pri", payOpen === m.month ? "ปิดฟอร์ม · Close" : (m.slips.length ? "+ เพิ่มสลิป · Add slip" : "ส่งหลักฐานการโอน · Send slip")); b.type = "button";
     b.addEventListener("click", () => { payOpen = payOpen === m.month ? null : m.month; drawMonths(); });
     act.appendChild(b);
   }
-  if (S.me.role === "owner" && m.pay && m.pay.hasFile) {
-    const v = el("button", "mini", slipCache[m.month] ? "ซ่อนสลิป" : "ดูสลิป · View slip"); v.type = "button";
-    v.addEventListener("click", async () => {
-      if (slipCache[m.month]) { delete slipCache[m.month]; drawMonths(); return; }
-      v.disabled = true; v.textContent = "กำลังโหลด…";
-      const j = await call("payImage", { month: m.month });
-      if (!j.ok) { v.disabled = false; v.textContent = "ดูสลิป · View slip"; toast(errText(j), true); return; }
-      slipCache[m.month] = j.dataUrl; drawMonths();
-    });
-    act.appendChild(v);
-  }
-  if (S.me.role === "owner" && m.status === "submitted") {
-    const ok = el("button", "mini sea", "ยืนยันได้รับเงิน · Confirm"); ok.type = "button";
-    ok.addEventListener("click", () => payCheck(m, true, ""));
-    const no = el("button", "mini", "ไม่ตรง ส่งกลับ"); no.type = "button";
-    no.addEventListener("click", () => {
-      const f = el("div", "payform"); const inp = el("input"); inp.type = "text"; inp.placeholder = "เหตุผล เช่น ยอดไม่ตรง / ยังไม่เข้าบัญชี"; inp.maxLength = 300;
-      const go = el("button", "mini pri", "ส่งกลับให้ร้าน"); go.type = "button"; go.style.margin = "0";
-      go.addEventListener("click", () => payCheck(m, false, inp.value.trim()));
-      f.append(field("เหตุผล · Reason", inp), go); no.replaceWith(f); inp.focus();
-    });
-    act.append(ok, no);
-  }
   c.appendChild(act);
-  if (slipCache[m.month]) { const img = el("img", "slip"); img.src = slipCache[m.month]; img.alt = "สลิปการโอน " + m.month; img.style.marginTop = ".8rem"; c.appendChild(img); }
   if (payOpen === m.month && canSend) c.appendChild(payForm(m));
   return c;
 }
+function slipRow(m, p, i) {
+  const r = el("div", "sl " + p.status);
+  const top = el("div", "top");
+  top.append(el("b", null, "สลิป " + (i + 1) + " · " + dlabel(p.transferDate)), el("span", "st " + p.status, SLIP_ST[p.status] || p.status), el("span", "n", money2(p.amount) + " ฿"));
+  r.appendChild(top);
+  r.appendChild(el("div", "meta", "ส่งโดย " + p.submittedBy + " " + p.submittedAt.slice(0, 16).replace("T", " ") + (p.note ? " · " + p.note : "")));
+  if (p.checkedBy) r.appendChild(el("div", "meta", (p.status === "confirmed" ? "ยืนยันโดย " : "ตรวจโดย ") + p.checkedBy + " " + p.checkedAt.slice(0, 10) + (p.checkNote ? " · " + p.checkNote : "")));
+  if (S.me.role === "owner") {
+    const acts = el("div", "acts");
+    if (p.hasFile) {
+      const v = el("button", "mini", slipCache[p.id] ? "ซ่อนสลิป" : "ดูสลิป · View"); v.type = "button";
+      v.addEventListener("click", async () => {
+        if (slipCache[p.id]) { delete slipCache[p.id]; drawMonths(); return; }
+        v.disabled = true; v.textContent = "กำลังโหลด…";
+        const j = await call("payImage", { month: m.month, id: p.id });
+        if (!j.ok) { v.disabled = false; v.textContent = "ดูสลิป · View"; toast(errText(j), true); return; }
+        slipCache[p.id] = j.dataUrl; drawMonths();
+      });
+      acts.appendChild(v);
+    }
+    if (p.status === "submitted") {
+      const ok = el("button", "mini sea", "ยืนยันได้รับเงิน · Confirm"); ok.type = "button";
+      ok.addEventListener("click", () => payCheck(m, p, true, ""));
+      const no = el("button", "mini", "ไม่ตรง ส่งกลับ"); no.type = "button";
+      no.addEventListener("click", () => {
+        const f = el("div", "payform"); const inp = el("input"); inp.type = "text"; inp.placeholder = "เหตุผล เช่น ยอดไม่ตรง / ยังไม่เข้าบัญชี"; inp.maxLength = 300;
+        const go = el("button", "mini pri", "ส่งกลับให้ร้าน"); go.type = "button"; go.style.margin = "0";
+        go.addEventListener("click", () => payCheck(m, p, false, inp.value.trim()));
+        f.append(field("เหตุผล · Reason", inp), go); no.replaceWith(f); inp.focus();
+      });
+      acts.append(ok, no);
+    }
+    if (acts.childNodes.length) r.appendChild(acts);
+    if (slipCache[p.id]) { const img = el("img", "slip"); img.src = slipCache[p.id]; img.alt = "สลิปการโอน " + (i + 1); r.appendChild(img); }
+  }
+  return r;
+}
+/* one or more slip photos; each gets its own amount and transfer date */
 function payForm(m) {
   const f = el("div", "payform");
-  const drop = el("label", "drop"); const file = el("input"); file.type = "file"; file.accept = "image/*";
-  const dl = el("span", null, "📷 เลือกรูปสลิป / แคปหน้าจอ · Choose slip photo");
+  const drop = el("label", "drop"); const file = el("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true;
+  const dl = el("span", null, "📷 เลือกรูปสลิป เลือกได้หลายรูป · Choose slip photos");
   drop.append(file, dl);
-  const prev = el("img", "slip"); prev.hidden = true; prev.alt = "ตัวอย่างสลิป";
-  const amt = el("input"); amt.type = "number"; amt.inputMode = "decimal"; amt.step = "0.01"; amt.min = "0"; amt.value = m.transfer.toFixed(2);
-  const dt = el("input"); dt.type = "date"; dt.max = S.today; dt.value = S.today;
-  const note = el("input"); note.type = "text"; note.maxLength = 300; note.placeholder = "เช่น โอนจาก SCB";
-  const r2 = el("div", "r2"); r2.append(field("ยอดที่โอน (บาท)", amt), field("วันที่โอน", dt));
+  const host = el("div", "slips");
   const go = el("button", "go", null); go.type = "button"; go.disabled = true;
-  go.append(el("span", null, "ส่งหลักฐาน · Submit"), el("span", "amt", ""));
+  const goT = el("span", null, "ส่งหลักฐาน · Submit"), goA = el("span", "amt", "");
+  go.append(goT, goA);
   const msg = el("div", "hint"); msg.style.margin = "0";
-  let dataUrl = null;
+  const items = [];
+  const left = Math.max(0, m.left === undefined ? m.transfer : m.left);
+  function total() { return items.reduce((a, it) => a + (Number(it.amt.value) || 0), 0); }
+  function refresh() {
+    go.disabled = !items.length;
+    goT.textContent = items.length > 1 ? "ส่ง " + items.length + " สลิป · Submit " + items.length : "ส่งหลักฐาน · Submit";
+    goA.textContent = items.length ? money2(total()) + " ฿" : "";
+    dl.textContent = items.length ? "📷 เพิ่มรูปสลิป · Add more photos" : "📷 เลือกรูปสลิป เลือกได้หลายรูป · Choose slip photos";
+    const t = total();
+    msg.textContent = items.length && left > 0 && Math.abs(t - left) >= 0.01 ? (t < left ? "ยังขาดอีก " + money2(left - t) + " ฿ ส่งเพิ่มทีหลังได้" : "เกินยอดคงเหลือ " + money2(t - left) + " ฿") : "";
+  }
+  function addItem(dataUrl) {
+    const it = { dataUrl, cid: "pay-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) };
+    const box = el("div", "pslip");
+    const img = el("img"); img.src = dataUrl; img.alt = "ตัวอย่างสลิป";
+    const fs = el("div", "fs");
+    it.amt = el("input"); it.amt.type = "number"; it.amt.inputMode = "decimal"; it.amt.step = "0.01"; it.amt.min = "0";
+    // the first slip is filled with what is left to pay; split it yourself when there are more
+    if (!items.length) it.amt.value = left.toFixed(2);
+    it.dt = el("input"); it.dt.type = "date"; it.dt.max = S.today; it.dt.value = S.today;
+    it.note = el("input"); it.note.type = "text"; it.note.maxLength = 300; it.note.placeholder = "เช่น โอนจาก SCB";
+    const x = el("button", "x", "ลบ · Remove"); x.type = "button";
+    x.addEventListener("click", () => { items.splice(items.indexOf(it), 1); box.remove(); refresh(); });
+    it.amt.addEventListener("input", refresh);
+    const r2 = el("div", "r2"); r2.append(field("ยอดที่โอน (บาท)", it.amt), field("วันที่โอน", it.dt));
+    fs.append(r2, field("หมายเหตุ", it.note), x);
+    box.append(img, fs); it.box = box;
+    items.push(it); host.appendChild(box);
+  }
   file.addEventListener("change", async () => {
-    const fl = file.files && file.files[0]; if (!fl) return;
+    const fl = Array.from(file.files || []); file.value = "";
+    if (!fl.length) return;
     dl.textContent = "กำลังย่อรูป…";
-    try { dataUrl = await shrink(fl); prev.src = dataUrl; prev.hidden = false; dl.textContent = "📷 เปลี่ยนรูป · Change photo"; go.disabled = false; }
-    catch (e) { dataUrl = null; dl.textContent = "เปิดรูปนี้ไม่ได้ ลองรูปอื่น"; go.disabled = true; }
+    let bad = 0;
+    for (const x of fl) { try { addItem(await shrink(x)); } catch (e) { bad++; } }
+    refresh();
+    if (bad) msg.textContent = "เปิดไม่ได้ " + bad + " รูป ลองรูปอื่น";
   });
   go.addEventListener("click", async () => {
-    if (!dataUrl) return;
-    const a = Number(amt.value);
-    if (!(a > 0)) { msg.textContent = "ใส่ยอดที่โอน"; return; }
+    if (!items.length) return;
+    const miss = items.find(it => !(Number(it.amt.value) > 0));
+    if (miss) { msg.textContent = "ใส่ยอดที่โอนให้ครบทุกสลิป"; miss.amt.focus(); return; }
     busy(true);
-    const j = await call("payProof", { month: m.month, amount: a, transferDate: dt.value, note: note.value.trim(), image: dataUrl });
+    let sent = 0, last = null;
+    while (items.length) {
+      const it = items[0];
+      const j = await call("payProof", { month: m.month, amount: Number(it.amt.value), transferDate: it.dt.value, note: it.note.value.trim(), image: it.dataUrl, clientId: it.cid });
+      if (!j.ok) {
+        busy(false); refresh();
+        if (j.error !== "pin") msg.textContent = (sent ? "ส่งแล้ว " + sent + " สลิป · " : "") + "สลิปนี้ส่งไม่ได้: " + (PERR[j.error] || errText(j));
+        if (last) { S = Object.assign(S, { summary: last.summary }); }
+        return;
+      }
+      sent++; last = j; items.shift(); it.box.remove();
+    }
     busy(false);
-    if (!j.ok) { if (j.error !== "pin") msg.textContent = PERR[j.error] || errText(j); return; }
-    payOpen = null; apply(j); toast("ส่งหลักฐาน " + monthTH(m.month) + " แล้ว · รอเจ้าของตรวจ");
+    payOpen = null; apply(last); toast("ส่งหลักฐาน " + sent + " สลิป " + monthTH(m.month) + " แล้ว · รอเจ้าของตรวจ");
   });
-  f.append(drop, prev, r2, field("หมายเหตุ", note), go, msg);
+  f.append(drop, host, go, msg);
   return f;
 }
 const PERR = { "month open": "เดือนนี้ยังไม่ตัดยอด", "already confirmed": "เดือนนี้ยืนยันรับเงินแล้ว", "bad amount": "ใส่ยอดที่โอน", "bad date": "วันที่โอนไม่ถูกต้อง", "no image": "เลือกรูปสลิปก่อน", "image too big": "รูปใหญ่เกินไป" };
-async function payCheck(m, ok, note) {
+async function payCheck(m, p, ok, note) {
   busy(true);
-  const j = await call("payCheck", { month: m.month, ok, note });
+  const j = await call("payCheck", { month: m.month, id: p.id, ok, note });
   busy(false);
   if (!j.ok) { if (j.error !== "pin") toast(errText(j), true); return; }
-  apply(j); toast(ok ? "ยืนยันรับเงิน " + monthTH(m.month) + " แล้ว" : "ส่งกลับให้ร้านแล้ว");
+  apply(j); toast(ok ? "ยืนยันสลิป " + money2(p.amount) + " ฿ แล้ว" : "ส่งกลับให้ร้านแล้ว");
 }
 /* phone photos are large: send a JPEG no wider than 1600px */
 function shrink(f) {
@@ -1516,7 +1648,7 @@ function sync() {
   if (!S) return;
   const np = S.inbound ? S.inbound.pending.length : 0;
   $("navIn").hidden = !np; $("navIn").textContent = np;
-  const ns = S.summary ? S.summary.months.filter(m => S.me.role === "owner" ? m.status === "submitted" : (m.status === "due" || m.status === "rejected")).length : 0;
+  const ns = S.summary ? S.summary.months.filter(m => S.me.role === "owner" ? m.status === "submitted" : (m.status === "due" || m.status === "rejected" || m.status === "partial")).length : 0;
   $("navSum").hidden = !ns; $("navSum").textContent = ns;
   $("onhand").textContent = grand();
   const inRecv = cur() === "recv";
